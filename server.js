@@ -319,15 +319,29 @@ app.get('/api/payment-settings', async (req, res) => {
       return res.json({ 
         paymentEnabled: false,
         message: 'Payment system is temporarily disabled. Please try again later.',
-        upiId: '', upiName: '', whatsapp: ''
+        upiId: '', upiName: '', whatsapp: '', telegram: ''
       });
     }
     
     const settings = await Settings.findOne({ key: 'payment' }).lean();
     const paymentData = settings ? settings.value : { upiId: 'example@upi', upiName: 'TypeCaptchaToEarn', whatsapp: '919550104511' };
-    res.json({ ...paymentData, paymentEnabled: true });
+    
+    // ✅ telegram field bhi bhejein (whatsapp ki value hi telegram username hai)
+    const response = {
+      ...paymentData,
+      telegram: paymentData.whatsapp || paymentData.telegram || '',
+      paymentEnabled: true
+    };
+    
+    res.json(response);
   } catch (err) {
-    res.json({ upiId: 'example@upi', upiName: 'TypeCaptchaToEarn', whatsapp: '919550104511', paymentEnabled: true });
+    res.json({ 
+      upiId: 'example@upi', 
+      upiName: 'TypeCaptchaToEarn', 
+      whatsapp: '919550104511', 
+      telegram: '919550104511',
+      paymentEnabled: true 
+    });
   }
 });
 
