@@ -324,16 +324,13 @@ app.get('/api/payment-settings', async (req, res) => {
     }
     
     const settings = await Settings.findOne({ key: 'payment' }).lean();
-    const paymentData = settings ? settings.value : { upiId: 'example@upi', upiName: 'TypeCaptchaToEarn', whatsapp: '919550104511' };
-    
-    // ✅ telegram field bhi bhejein (whatsapp ki value hi telegram username hai)
-    const response = {
-      ...paymentData,
-      telegram: paymentData.whatsapp || paymentData.telegram || '',
-      paymentEnabled: true
-    };
-    
-    res.json(response);
+const paymentData = settings ? settings.value : { upiId: 'example@upi', upiName: 'TypeCaptchaToEarn', whatsapp: '919550104511' };
+const response = {
+  ...paymentData,
+  telegram: paymentData.whatsapp || paymentData.telegram || '',
+  paymentEnabled: true
+};
+res.json(response);
   } catch (err) {
     res.json({ 
       upiId: 'example@upi', 
@@ -366,7 +363,7 @@ app.post('/api/register', async (req, res) => {
     if (!name || name.length < 3) return res.status(400).json({ error: 'Valid naam daalein' });
     if (!/^\d{10}$/.test(mobile)) return res.status(400).json({ error: 'Mobile 10 digits' });
     if (password.length < 6) return res.status(400).json({ error: 'Password min 6 chars' });
-    if (!/^\d{10}$/.test(whatsapp)) return res.status(400).json({ error: 'WhatsApp 10 digits' });
+   if (!whatsapp || whatsapp.length < 3) return res.status(400).json({ error: 'Valid Telegram username daalein (min 3 chars)' });
     if (!payment || !payment.type || !payment.value) return res.status(400).json({ error: 'Payment detail missing' });
 
     const exists = await User.findOne({ mobile });
