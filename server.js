@@ -578,7 +578,7 @@ app.post('/api/mark-payment-done', authUser, async (req, res) => {
     user.paymentMarked = true;
     user.paymentMarkedAt = new Date();
     await user.save();
-    res.json({ success: true, message: 'Payment marked. Please send screenshot on WhatsApp.' });
+    res.json({ success: true, message: 'Payment marked. Please send screenshot on Telegram.' });
   } catch (err) {
     res.status(500).json({ error: 'Server error' });
   }
